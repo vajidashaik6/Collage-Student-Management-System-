@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage">
+
+        <h1>College Student Management System</h1>
+        <h2>Login</h2>
+
+        <input type="text" id="username" placeholder="Enter Username">
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+
+        <div class="header">
+            <h1>College Student Management System</h1>
+        </div>
+
+        <div class="welcome">
+            <h2>Welcome Admin 👋</h2>
+            <p>Manage your college student information here.</p>
+        </div>
+
+        <div class="menu">
+
+            <!-- Student Details -->
+            <div class="card" onclick="showStudents()">
+                <h2>👨‍🎓</h2>
+                <h2>Student Details</h2>
+                <p>View and manage students</p>
+            </div>
+
+            <!-- Subjects -->
+            <div class="card" onclick="showSubjects()">
+                <h2>📚</h2>
+                <h2>Subjects</h2>
+                <p>View and manage subjects</p>
+            </div>
+
+            <!-- Attendance -->
+            <div class="card" onclick="showAttendance()">
+                <h2>📅</h2>
+                <h2>Attendance</h2>
+                <p>Mark student attendance</p>
+            </div>
+
+            <!-- Marks -->
+            <div class="card" onclick="showMarks()">
+                <h2>📝</h2>
+                <h2>Marks</h2>
+                <p>View and manage student marks</p>
+            </div>
+
+            <!-- Search Student -->
+            <div class="card" onclick="showSearch()">
+                <h2>🔍</h2>
+                <h2>Search Student</h2>
+                <p>Search student details</p>
+            </div>
+
+        </div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+
+    </div>
+
+
+    <!-- STUDENT DETAILS PAGE -->
+    <div id="studentPage">
+
+        <button class="back-button" onclick="backToDashboard()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="student-box">
+
+            <h2>👨‍🎓 Add Student</h2>
+
+            <input type="text" id="studentName"
+                   placeholder="Enter Student Name">
+
+            <input type="text" id="rollNumber"
+                   placeholder="Enter Roll Number">
+
+            <input type="text" id="branch"
+                   placeholder="Enter Branch">
+
+            <input type="text" id="year"
+                   placeholder="Enter Year">
+
+            <input type="email" id="email"
+                   placeholder="Enter Email">
+
+            <input type="text" id="phone"
+                   placeholder="Enter Phone Number">
+
+            <button class="add-button" onclick="addStudent()">
+                Add Student
+            </button>
+
+            <p id="studentMessage"></p>
+
+        </div>
+
+
+        <!-- STUDENT TABLE -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Branch</th>
+                        <th>Year</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                
+                </thead>
+
+                <tbody id="studentTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH PAGE -->
+    <div id="searchPage">
+
+        <button class="back-button" onclick="backFromSearch()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="student-box">
+
+            <h2>🔍 Search Student</h2>
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Enter Name or Roll Number">
+
+            <button class="search-button"
+                    onclick="searchStudent()">
+                Search
+            </button>
+
+        </div>
+
+        <div id="searchResult"></div>
+
+    </div>
+
+<!---------------------------- ATTENDANCE PAGE ------------------->
+
+<div id="attendancePage">
+
+    <button class="back-button" onclick="backFromAttendance()">
+        ← Back to Dashboard
+    </button>
+
+    <div class="student-box">
+
+        <h2>📅 Student Attendance</h2>
+
+        <input
+            type="text"
+            id="attendanceRoll"
+            placeholder="Enter Student Roll Number"
+            oninput="checkAttendanceStudent()"
+        >
+        <p id="attendanceStudentName"></p>
+        <button type="button" class="present-button"
+        onclick="markAttendance('Present')">
+            ✅ Present
+        </button>
+
+        <button type="button" class="absent-button"
+        onclick="markAttendance('Absent')">
+            ❌ Absent
+        </button>
+
+        <p id="attendanceMessage"></p>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ================= MARKS PAGE ================= -->
+
+<div id="marksPage">
+
+    <button class="back-button" onclick="backFromMarks()">
+        ← Back to Dashboard
+    </button>
+
+    <div class="student-box">
+
+        <h2>📝 Student Marks</h2>
+
+        <input
+            type="text"
+            id="marksRoll"
+            placeholder="Enter Student Roll Number"
+        >
+
+        <input
+            type="text"
+            id="marksName"
+            placeholder="Enter Student Name"
+        >
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Enter Subject"
+        >
+
+        <input
+            type="number"
+            id="marks"
+            placeholder="Enter Marks"
+        >
+
+        <button
+            class="marks-button"
+            onclick="addMarks()"
+        >
+            Add Marks
+        </button>
+
+        <p id="marksMessage"></p>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+
+            <tbody id="marksTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ================= SUBJECTS PAGE ================= -->
+
+<div id="subjectsPage">
+
+    <button class="back-button" onclick="backFromSubjects()">
+        ← Back to Dashboard
+    </button>
+
+    <div class="student-box">
+
+        <h2>📚 Add Subject</h2>
+
+        <input
+            type="text"
+            id="subjectCode"
+            placeholder="Enter Subject Code"
+        >
+
+        <input
+            type="text"
+            id="subjectName"
+            placeholder="Enter Subject Name"
+        >
+
+        <input
+            type="text"
+            id="facultyName"
+            placeholder="Enter Faculty Name"
+        >
+
+        <input
+            type="text"
+            id="semester"
+            placeholder="Enter Semester"
+        >
+
+        <button
+            class="subject-button"
+            onclick="addSubject()"
+        >
+            Add Subject
+        </button>
+
+        <p id="subjectMessage"></p>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Faculty</th>
+                    <th>Semester</th>
+                </tr>
+            </thead>
+
+            <tbody id="subjectTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+    <!-- JAVASCRIPT FILE -->
+    <script src="script.js"></script>
+
+</body>
+</html>

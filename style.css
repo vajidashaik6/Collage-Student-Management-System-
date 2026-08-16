@@ -1,0 +1,416 @@
+/* GENERAL */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+
+/* LOGIN PAGE */
+
+#loginPage {
+    background: white;
+    width: 350px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+#loginPage h1 {
+    font-size: 22px;
+}
+
+#loginPage button {
+    width: 97%;
+    background: #2563eb;
+    margin-top: 10px;
+}
+
+#loginPage button:hover {
+    background: #1d4ed8;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+}
+
+.header {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.welcome {
+    text-align: center;
+    margin: 25px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card h2 {
+    margin: 8px;
+}
+
+.card p {
+    color: #555;
+}
+
+.logout {
+    display: block;
+    margin: 30px auto;
+    background: red;
+}
+
+.logout:hover {
+    background: darkred;
+}
+
+
+/* STUDENT PAGE */
+
+#studentPage {
+    display: none;
+    padding: 30px;
+}
+
+.student-box {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.student-box h2 {
+    text-align: center;
+}
+
+.add-button {
+    width: 95%;
+    background: green;
+    margin-top: 10px;
+}
+
+.add-button:hover {
+    background: darkgreen;
+}
+
+.back-button {
+    background: #555;
+    margin-bottom: 20px;
+}
+
+
+/* STUDENT TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+}
+
+
+/* SEARCH PAGE */
+
+#searchPage {
+    display: none;
+    padding: 30px;
+}
+
+.search-button {
+    background: #2563eb;
+    margin-top: 10px;
+}
+
+.search-button:hover {
+    background: #1d4ed8;
+}
+
+#searchResult {
+    margin-top: 25px;
+}
+
+/* ATTENDANCE PAGE */
+
+#attendancePage {
+    display: none;
+    padding: 30px;
+}
+/* ---------- MARKS PAGE ---------- */
+
+#marksPage {
+    display: none;
+    padding: 30px;
+}
+
+.marks-button {
+    width: 95%;
+    background: #2563eb;
+    margin-top: 10px;
+}
+
+.marks-button:hover {
+    background: #1d4ed8;
+}
+/* ---------- SUBJECTS PAGE ---------- */
+
+#subjectsPage {
+    display: none;
+    padding: 30px;
+}
+
+.subject-button {
+    width: 95%;
+    background: #2563eb;
+    margin-top: 10px;
+}
+
+.subject-button:hover {
+    background: #1d4ed8;
+}
+#attendanceStudentName {
+    font-weight: bold;
+    margin: 10px 0;
+}
+/* ATTENDANCE BUTTONS */
+
+button.present-button,
+button.present-button:enabled,
+button.present-button:hover,
+button.present-button:active,
+button.present-button:focus {
+    background: #16a34a !important;
+    background-color: #16a34a !important;
+    color: white !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 10px 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+button.absent-button,
+button.absent-button:enabled,
+button.absent-button:hover,
+button.absent-button:active,
+button.absent-button:focus {
+    background: #dc2626 !important;
+    background-color: #dc2626 !important;
+    color: white !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 10px 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: none;
+}
+/* ATTENDANCE DELETE BUTTON */
+
+#attendanceTable td button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 1;
+}
+
+#attendanceTable td button:hover {
+    background-color: #b02a37;
+}
+/* STUDENT ACTION BUTTONS */
+
+#studentTable td button {
+    border: none;
+    padding: 7px 12px;
+    margin: 2px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 1;
+}
+
+/* Edit Button */
+#studentTable td button:first-child {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Delete Button */
+#studentTable td button:last-child {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Hover Effects */
+#studentTable td button:first-child:hover {
+    background-color: #0b5ed7;
+}
+
+#studentTable td button:last-child:hover {
+    background-color: #b02a37;
+}
+/* PROFESSIONAL DASHBOARD CARDS */
+
+.menu .card {
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.menu .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.menu .card h2 {
+    margin-bottom: 8px;
+}
+
+.menu .card p {
+    margin-top: 5px;
+}
+/* PROFESSIONAL TABLE DESIGN */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background-color: #212529;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+    background-color: #f5f5f5;
+}
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .student-box {
+        width: 90%;
+        margin: auto;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    input {
+        width: 90%;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin: 5px;
+    }
+}
